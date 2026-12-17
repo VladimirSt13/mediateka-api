@@ -14,6 +14,7 @@ Mediateka is a REST API for a personal list of books, movies, series and games. 
 - Account: register, log in, log out of the current session, read the current user.
 - Media items: create, read one, list, update, delete.
 - List: filter by status, pages of up to 100 items, newest first.
+- API documentation: a Swagger UI page at `/docs` and the OpenAPI description at `/docs/openapi.yaml`. Both are open without a session.
 
 There are no other features.
 
