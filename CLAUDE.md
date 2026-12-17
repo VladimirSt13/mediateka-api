@@ -6,6 +6,7 @@ REST API for a personal list of books, movies, series and games. Express 5, Pris
 
 - `PRD.md`: read it before you change behavior of an endpoint or a business rule, and when a task names a product rule (access, completion, rating). It lists the product rules and the open questions.
 - `ROADMAP.md`: read it before you pick the next task, and when the user asks what is planned.
+- `specs/`: read a feature's spec before you implement or change that feature.
 
 ## Layout
 
