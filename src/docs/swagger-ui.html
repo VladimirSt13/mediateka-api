@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mediateka API</title>
+    <link rel="stylesheet" href="/docs/assets/swagger-ui.css" />
+  </head>
+  <body>
+    <div id="swagger-ui"></div>
+    <script src="/docs/assets/swagger-ui-bundle.js"></script>
+    <script>
+      window.ui = SwaggerUIBundle({
+        url: "/docs/openapi.yaml",
+        dom_id: "#swagger-ui",
+        // The default validator is an outside service; the page stays offline.
+        validatorUrl: null,
+        // The session is an HttpOnly cookie that a page cannot set, so the
+        // Authorize button and the lock icons could not work. Log in with
+        // POST /auth/login instead; the description keeps its security.
+        plugins: [
+          () => ({
+            components: {
+              authorizeBtn: () => null,
+              authorizeOperationBtn: () => null,
+            },
+          }),
+        ],
+      });
+    </script>
+  </body>
+</html>

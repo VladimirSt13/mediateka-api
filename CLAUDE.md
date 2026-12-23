@@ -32,11 +32,12 @@ Zod schemas:
 
 ## Checks
 
-Run all three after a change. Each one only reads files.
+Run all four after a change. The first three only read files.
 
 - `npm run lint`: ESLint with type-checked typescript-eslint rules.
 - `npm run typecheck`: `tsc` with `noEmit`.
 - `npm run format:check`: Prettier check, Markdown included. Run `npm run format` to fix.
+- `npm test`: Vitest. It recreates `test.db` and never touches `dev.db`. It also checks that `docs/openapi.yaml` matches the routes.
 
 ## Traps
 
@@ -44,6 +45,7 @@ Run all three after a change. Each one only reads files.
 - Express 5 makes `req.query` read-only. Read validated query values from `res.locals["query"]`.
 - Express 5 forwards errors thrown in async handlers to `errorHandler`. Throw; there is no async wrapper.
 - `errorHandler` shows every `HttpError` with status 400 as a body error (`errors.body`). For a field error, throw a `ZodError` with a `path`, as `applyCompletionRule` does.
+- `docs/openapi.yaml` describes every endpoint. A change to an endpoint (route, parameters, body, responses, rules) updates its description in the same change. `src/docs/openapi-routes.test.ts` fails when the routes, or the routes that need a session (`authenticate` in code, `security` in the description), differ; it does not check fields or status codes. A new router mounted in `src/app.ts` goes into that test's `describedRouters`.
 - Every media query filters by `userId` in `where`. Another user's item answers 404, never 403. For update and delete use `where: { id, userId }`; `deleteMany` with a `count` check gives the 404.
 - The database enforces none of the completion and rating rules. They live only in `applyCompletionRule`.
 - The Prisma client is generated into `generated/prisma/` (gitignored). Import from `generated/prisma/client.ts` and `generated/prisma/enums.ts`. After a change to `prisma/schema.prisma`, the client must be regenerated before lint and typecheck pass.
