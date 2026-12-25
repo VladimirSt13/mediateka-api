@@ -40,9 +40,10 @@ Rules in the code that implement or support them:
 - A password has at least 8 characters.
 - A wrong email and a wrong password give the same 401 answer.
 - A session lasts 7 days. Logging in creates a new session and keeps the others.
+- Error messages are in English.
 
 There are no other rules.
 
 ## Open questions
 
-- In which language should error messages be? Today they are in English.
+There are no open questions.
