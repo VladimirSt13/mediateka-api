@@ -161,6 +161,15 @@ paths:
       description: |
         Returns one page of the current user's items, newest first. Filter
         by status with `status`.
+
+        With `sort=rating` the items are sorted by rating: `order=desc`
+        (the default) puts the highest rating first, `order=asc` the lowest.
+        Unrated items (planned, in progress, and completed without a rating)
+        come after all rated items in both directions. Items with the same
+        rating, and unrated items, stay newest first. The status filter is
+        applied first, then the sort, then the page; `totalItems` and
+        `totalPages` do not depend on the sort. `order` without
+        `sort=rating` gives 400.
       operationId: listMedia
       security:
         - session: []
@@ -185,6 +194,22 @@ paths:
             minimum: 1
             maximum: 100
             default: 20
+        - name: sort
+          in: query
+          required: false
+          description: Sort the list by rating. Without it, newest first.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          required: false
+          description: |
+            Direction of the rating sort. Needs `sort=rating`. Without
+            `order`, the rating sort uses `desc`.
+          schema:
+            type: string
+            enum: [asc, desc]
       responses:
         "200":
           description: One page of items.
