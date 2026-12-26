@@ -40,6 +40,7 @@ Working with the other list options:
 - With `status=completed`, completed items with no rating come after the rated ones.
 - A page past the last page answers as it does today for the unsorted list.
 - A user with no items gets an empty list, as today.
+- Error messages in the 400 answers are in English.
 
 ## Out of scope
 
@@ -51,4 +52,4 @@ Working with the other list options:
 
 ## Open questions
 
-- Error message language: `PRD.md` leaves it open, and the 400 answers here follow that decision.
+There are no open questions.

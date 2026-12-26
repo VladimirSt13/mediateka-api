@@ -57,4 +57,4 @@ Keeping it in step:
 
 ## Open questions
 
-- Error message language: PRD.md leaves it open, and the error examples in the description follow that decision.
+There are no open questions.
