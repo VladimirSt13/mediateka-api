@@ -29,6 +29,7 @@ Working with the other list options:
 - A `type` value other than `book`, `movie`, `series` and `game` answers 400 with a query error, as an invalid `status` does today. An empty value and a value in another case (for example, `Book`) count as unknown.
 - `type` given more than once answers 400 with a query error, also when the values are the same (`type=book&type=book`).
 - A user with no items of the chosen type gets 200 with an empty `items`, `totalItems: 0` and `totalPages: 0`, as a user with no items does today.
+- A page past the last page of a filtered list answers as it does today for the unfiltered list: 200 with an empty `items` and the totals of the filtered list.
 
 ## Out of scope
 
@@ -39,4 +40,4 @@ Working with the other list options:
 
 ## Open questions
 
-- A page past the last page of a filtered list: should it answer as the unfiltered list does today? Not decided yet.
+There are no open questions.
